@@ -5,7 +5,10 @@
       "Bash(curl -s -o NUL -w \"%{http_code}\" http://localhost:5500/contact.html)",
       "Bash(start \"\" \"c:\\\\Users\\\\wac.DESKTOP-MA8B12K\\\\Desktop\\\\Form integration\\\\index.html\")",
       "Bash(npm --version)",
-      "Bash(npm install *)"
+      "Bash(npm install *)",
+      "Bash(npx tsc *)",
+      "Read(//c/Users/wac.DESKTOP-MA8B12K/Desktop/**)",
+      "Bash(npx playwright *)"
     ]
   }
 }
