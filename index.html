@@ -1,0 +1,775 @@
+<!DOCTYPE html><html class="scroll-smooth" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Forever Story | Luxury Wedding Invitations</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: "FILL" 0, "wght" 300, "GRAD" 0, "opsz" 24
+        }
+        .paper-texture {
+            background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuDQ575u1OiR0I-7oGAUchSeSHoFK1PLNxVdzYroDN9ERr-FICEzGt00guH-P1fuxeYHK50RYh47Wye2vULSyou4CYlugViStOgF2hee9rRjQA2IfAD-yTYdkQp1I_0dqLsVaSI5HpkD6o1GgE8QTHS-AoOLkSLk16c5swjc-g5VT7BTtRL9D13kOQdtvtTSWK8LofCXCrrqd5qlgRqW08ptoPlbwMMkcmSxw6lT8ERb1UJaSv2xO8DOBbJF4M_Lzf9C5fSfb0EsdpA);
+            background-blend-mode: overlay
+        }
+        .cinematic-gradient {
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.2) 50%, rgba(253, 249, 245, 1) 100%)
+        }
+        .gold-border-hover {
+            transition: border-color 0.4s ease
+        }
+        .gold-border-hover:hover {
+            border-color: #e9c349
+        }
+
+        /* Cinematic Motion Additions */
+        @keyframes floating {
+            0% { transform: translateY(0px) rotate(12deg); }
+            50% { transform: translateY(-15px) rotate(13deg); }
+            100% { transform: translateY(0px) rotate(12deg); }
+        }
+        .animate-float {
+            animation: floating 6s ease-in-out infinite;
+        }
+
+        @keyframes ambient-pulse {
+            0% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.1); }
+            100% { opacity: 0.3; transform: scale(1); }
+        }
+        .ambient-glow {
+            background: radial-gradient(circle, rgba(233, 195, 73, 0.15) 0%, transparent 70%);
+            animation: ambient-pulse 10s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .shimmer-btn {
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            background-size: 200% 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        .shimmer-btn:hover::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(233, 195, 73, 0.2), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+
+        .reveal-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .reveal-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .color-dot-pulse:hover {
+            box-shadow: 0 0 0 4px rgba(233, 195, 73, 0.3);
+            animation: dot-pulse 1.5s infinite;
+        }
+        @keyframes dot-pulse {
+            0% { box-shadow: 0 0 0 0px rgba(233, 195, 73, 0.4); }
+            70% { box-shadow: 0 0 0 8px rgba(233, 195, 73, 0); }
+            100% { box-shadow: 0 0 0 0px rgba(233, 195, 73, 0); }
+        }
+
+        .hero-text-shadow {
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .animate-float, .ambient-glow, .reveal-section, .shimmer-btn:hover::after, .color-dot-pulse:hover {
+                animation: none !important;
+                transition: none !important;
+                transform: none !important;
+                opacity: 1 !important;
+            }
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-container": "#1c1b1b",
+                    "primary": "#1a1a1a",
+                    "outline": "#747878",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary": "#1a1a1a",
+                    "surface-bright": "#fdf9f5",
+                    "secondary-fixed-dim": "#e9c349",
+                    "tertiary-fixed-dim": "#a0d1b8",
+                    "on-background": "#1a1a1a",
+                    "surface-variant": "#e6e2de",
+                    "surface-container": "#f1ede9",
+                    "on-tertiary-fixed-variant": "#204f3c",
+                    "on-error": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "surface-dim": "#ddd9d6",
+                    "on-error-container": "#93000a",
+                    "surface-container-high": "#ebe7e4",
+                    "secondary": "#735c00",
+                    "tertiary-container": "#002114",
+                    "on-tertiary-fixed": "#002114",
+                    "error": "#ba1a1a",
+                    "on-secondary-container": "#745c00",
+                    "outline-variant": "#c4c7c7",
+                    "surface-container-highest": "#e6e2de",
+                    "surface": "#fdf9f5",
+                    "surface-tint": "#5f5e5e",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed-variant": "#574500",
+                    "on-primary-fixed-variant": "#474746",
+                    "inverse-primary": "#c8c6c5",
+                    "on-surface": "#1a1a1a",
+                    "on-surface-body": "#333333",
+                    "secondary-container": "#fed65b",
+                    "on-primary": "#ffffff",
+                    "background": "#fdf9f5",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed": "#1a1a1a",
+                    "tertiary-fixed": "#bbeed3",
+                    "on-primary-container": "#555555",
+                    "surface-container-low": "#f7f3ef",
+                    "inverse-surface": "#31302e",
+                    "inverse-on-surface": "#f4f0ec",
+                    "secondary-fixed": "#ffe088",
+                    "on-surface-variant": "#444748",
+                    "primary-fixed": "#e5e2e1",
+                    "on-tertiary-container": "#5e8e77",
+                    "primary-fixed-dim": "#c8c6c5",
+                    "on-secondary-fixed": "#241a00"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "80px",
+                    "container-max": "1440px",
+                    "unit": "8px",
+                    "section-gap": "160px",
+                    "margin-mobile": "24px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Montserrat"],
+                    "body-lg": ["Montserrat"],
+                    "headline-lg-mobile": ["Playfair Display"],
+                    "headline-md": ["Playfair Display"],
+                    "headline-lg": ["Playfair Display"],
+                    "body-md": ["Montserrat"],
+                    "display-lg": ["Playfair Display"],
+                    "display-lg-mobile": ["Playfair Display"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", { "lineHeight": "1", "letterSpacing": "0.12em", "fontWeight": "700" }],
+                    "body-lg": ["18px", { "lineHeight": "1.75", "letterSpacing": "0.01em", "fontWeight": "400" }],
+                    "headline-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                    "headline-md": ["24px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                    "headline-lg": ["40px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                    "body-md": ["16px", { "lineHeight": "1.75", "fontWeight": "400" }],
+                    "display-lg": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+                    "display-lg-mobile": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "500" }]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-surface font-body-md text-on-surface-body antialiased overflow-x-hidden">
+
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 items-center px-margin-desktop h-20 bg-surface/90 dark:bg-primary/90 backdrop-blur-xl border-b border-outline-variant/30 grid grid-cols-3">
+  <div class="font-headline-md text-headline-md text-primary dark:text-surface-bright tracking-tighter font-semibold">Forever Story</div>
+  <div class="hidden md:flex items-center gap-12 justify-center">
+    <a class="font-label-sm text-label-sm uppercase tracking-widest text-primary dark:text-secondary-fixed-dim border-b-2 border-primary dark:border-secondary-fixed-dim pb-1" href="#">Templates</a>
+  </div>
+  <button class="bg-primary text-on-primary px-10 py-4 font-label-sm text-label-sm uppercase tracking-[0.15em] font-bold transition-transform hover:scale-95 duration-200 ease-in-out shimmer-btn justify-self-end">
+    Create Invitation
+  </button>
+</nav>
+
+<!-- Hero Section -->
+<header class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+  <div class="absolute inset-0 z-0">
+    <img class="w-full h-full object-cover" alt="A breathtaking cinematic landscape of a serene, misty garden at dawn, captured with soft, ethereal lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdmjmnYy0FXeYMRzPwTTJsUzfYAxuFKJs91nSB-aFY9g8BK4L6w11LdEaHlq8F4BGfuI7mSHJG8lEn53bsxP_ngbOZjvYGBh_mmzBqSEKATE12ocBDZ-9CbFlIqlz3Od744-lM5qF-sjGh0W8M7CnIkvAkO5KrVJwDWAtDSs_HTZmnkwkEeBZsmjwADgiD7XHIc6o21nkuZqSxAksXWHnjudNAXfY_9OxHdOkgJhtdzxynJZJzZ6wfWT16FrRKmak52HDxZGEMwRI">
+    <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-[#fdf9f5]"></div>
+    <div class="absolute inset-0 ambient-glow pointer-events-none"></div>
+  </div>
+  <div class="relative z-10 text-center px-margin-mobile md:px-margin-desktop max-w-4xl">
+    <p class="font-label-sm text-label-sm uppercase tracking-[0.3em] text-secondary-fixed-dim mb-6 font-bold">Luxury Digital Invitations</p>
+    <h1 class="font-display-lg text-display-lg md:text-display-lg-mobile mb-6 tracking-tight leading-tight text-white" style="text-shadow: rgba(0, 0, 0, 0.6) 0px 4px 20px;">
+      Craft Your <span class="italic font-normal">Forever Story</span>
+    </h1>
+    <p class="font-body-lg text-body-lg mb-12 max-w-2xl mx-auto text-white/90" style="text-shadow: rgba(0, 0, 0, 0.6) 0px 2px 10px;">
+      Customize exquisite wedding invitations that capture your unique legacy through modern artistry and timeless elegance.
+    </p>
+    <div class="flex flex-col md:flex-row items-center justify-center gap-6">
+      <button class="bg-secondary-fixed text-on-secondary-fixed px-10 py-4 font-label-sm text-label-sm uppercase tracking-[0.15em] font-bold hover:opacity-90 transition-opacity shimmer-btn shadow-md">
+        Explore Templates
+      </button>
+      <button class="border-2 border-white text-white px-10 py-4 font-label-sm text-label-sm uppercase tracking-[0.15em] font-bold hover:bg-white hover:text-primary transition-all backdrop-blur-sm">
+        Start Designing
+      </button>
+    </div>
+  </div>
+  <!-- Floating Cards Decoration -->
+  <div class="absolute bottom-20 right-10 hidden lg:block">
+    <div class="bg-surface-container-lowest p-8 w-64 shadow-2xl rotate-12 paper-texture border border-outline-variant/20 relative animate-float">
+      <div class="h-40 w-full mb-4 bg-surface-container">
+        <img alt="A close-up photograph of a premium wedding invitation made of thick, ivory cardstock with elegant gold-foiled floral patterns." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGFBZRL3FK9H35e8HEb_lQoPwlw6hUEtnrclohDnorcPBfQ87ALYcOTadqkymrRW576C7irbf54abKBoiBlFNIofd3JKR1r27_bTBbv0T7ZQ_n3-fs7dIr2Id7DxHDwZCxyuWVBNp89SFKwcmrffrzJqjNb4zOOpXFXFxVOLNsYwrOfqoeZ_L_gBUqhrq1KIJy8g_nDaGMS4_-RKVD4_TYCj8yg7clwZWaRy5lOvVAkY39_NFAJkhGcmw-bhuE4bXsXJ5_-zRhK4o">
+      </div>
+      <div class="space-y-2">
+        <div class="h-2 w-3/4 bg-surface-container"></div>
+        <div class="h-2 w-1/2 bg-surface-container"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Template Showcase -->
+<section class="py-section-gap px-margin-desktop container mx-auto reveal-section visible">
+  <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+    <div>
+      <h2 class="font-display-lg text-headline-lg mb-4 text-primary font-semibold">The Collection</h2>
+      <div class="w-20 h-1 bg-secondary-fixed-dim"></div>
+    </div>
+    <div class="flex flex-wrap gap-8 font-label-sm text-label-sm uppercase tracking-[0.12em] text-on-surface-body font-semibold">
+      <button class="text-primary border-b-2 border-primary pb-1">All</button>
+      <button class="hover:text-primary transition-colors">Traditional</button>
+      <button class="hover:text-primary transition-colors">Royal</button>
+      <button class="hover:text-primary transition-colors">Minimal</button>
+      <button class="hover:text-primary transition-colors">Floral</button>
+      <button class="hover:text-primary transition-colors">Modern</button>
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+    <!-- Template Card 1 -->
+    <div class="group cursor-pointer">
+      <div class="aspect-[3/4] overflow-hidden bg-surface-container mb-6 border border-transparent gold-border-hover p-4 shadow-sm hover:shadow-2xl hover:scale-[1.02] transition-all duration-500">
+        <img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" alt="South Indian wedding invitation mockup" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKIavMo_mm-8xuLFRi8o1sse3FaN4gk0Py2lgpL2PtDq2RgtkcHI9rhlMO7dH0UVYd9hg7cJBMAdsY1FGJqJdrBrBfZH5_FfQQBvf47_X-X4C4wdLgW-Ty-WwgPvAC93heUi4VTP3edFy_e0exWtDIjGIBJxUtaFAb9sn4kjZo5Ww2PBaZGN1h2UUqqVUdrwX3DJnKy9ojVErLDC1NAQzvgqwaRFYvfPTp8e5VBqRrERndQtXbqjtO1Xmh_kWZuCNWCVgnwsw26Rs">
+      </div>
+      <h3 class="font-headline-md text-headline-md mb-1 text-primary font-semibold">Amber &amp; Emerald</h3>
+      <p class="font-label-sm text-label-sm uppercase text-outline font-bold tracking-widest">Royal Collection</p>
+    </div>
+    <!-- Template Card 2 -->
+    <div class="group cursor-pointer">
+      <div class="aspect-[3/4] overflow-hidden bg-surface-container mb-6 border border-transparent gold-border-hover p-4 shadow-sm hover:shadow-2xl hover:scale-[1.02] transition-all duration-500">
+        <img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" alt="Minimalist wedding invitation design" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4yYSgldO1K1KBFkgDwuwE6_qx32D5t-Khvqt0iNMEAj0mB_gXs-WMf6CS8jKiQHggS6fo1IqslkdmxYgt9zMIDjiUiLLDGv0tqeONKMwy4tfes6EpegnK6TX7Irb7uuykAYp4jGdC2tUfDv_cvRH97pkUUXXoG8yvFU9Aqk-jCmCkAHJ93kuZmclJnN8WGFxTVNv94FYgNonDieDI-ceO586Jmn0VC_cSWkPJSOlIe19zLyZ77NpgrspuEd9wRHszt80BMpgmEOM">
+      </div>
+      <h3 class="font-headline-md text-headline-md mb-1 text-primary font-semibold">Pure Serenity</h3>
+      <p class="font-label-sm text-label-sm uppercase text-outline font-bold tracking-widest">Minimalist</p>
+    </div>
+    <!-- Template Card 3 -->
+    <div class="group cursor-pointer">
+      <div class="aspect-[3/4] overflow-hidden bg-surface-container mb-6 border border-transparent gold-border-hover p-4 shadow-sm hover:shadow-2xl hover:scale-[1.02] transition-all duration-500">
+        <img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" alt="Floral themed wedding invitation" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFOQP5Gm-gFPXUpXJTIL-UYvYE9oV2m5bLtZ36s4H4B6FqW1xYhIfJGkANQtP9EiaRLGkPQvpBrspD9s-a4WQgqcUEin8LHTK-uV4Wm7TbITYV3fP7JvVvwubyXwxmY6GjJAzPoK4Pn00CiXpbkbKQt7pKunS4QTDZo2dSDI-WOnL5RfqfuQcHm8PnNe_teqTugTyX-qgkht8AIX_2iUsTk7rx6MqSK8r3tNYS-CpYKCUdsIPG-iLxnpV8kPy-MHf_1hsJACt1ZfY">
+      </div>
+      <h3 class="font-headline-md text-headline-md mb-1 text-primary font-semibold">Wildwood Muse</h3>
+      <p class="font-label-sm text-label-sm uppercase text-outline font-bold tracking-widest">Floral Artistry</p>
+    </div>
+    <!-- Template Card 4 -->
+    <div class="group cursor-pointer">
+      <div class="aspect-[3/4] overflow-hidden bg-surface-container mb-6 border border-transparent gold-border-hover p-4 shadow-sm hover:shadow-2xl hover:scale-[1.02] transition-all duration-500">
+        <img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" alt="Modern luxury wedding invitation" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7QlH6C1pB6B8oTIUPjQoExcwK3HFwlC1WweuLi48w0cKWL7Ak-GYLTceq9DLLqfmMQr5dWAvF8yxubsahMPUhmRVV5BHChwAkHaNCK6p-SKq29-BVkjh3hKMUQF53DoIpQVoi3thTT-njfWCicjP5uCI3nPkau1s33O5_EQWUu9pR68qdYJRykD26x4FJ_uCBXbpNwHVoq5eBHuvxhu08ydrUTfgsXzr4RoHTggHpG4QqY5zqcd6XXIeyDxHI538o8zYCabmNhF8">
+      </div>
+      <h3 class="font-headline-md text-headline-md mb-1 text-primary font-semibold">Noire Elegance</h3>
+      <p class="font-label-sm text-label-sm uppercase text-outline font-bold tracking-widest">Modern Luxe</p>
+    </div>
+  </div>
+</section>
+
+<!-- Customization Experience: The Atelier -->
+<section class="bg-surface-container py-section-gap overflow-hidden reveal-section visible">
+  <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-0">
+    <!-- Left: UI Controls -->
+    <div class="px-margin-desktop py-20 flex flex-col justify-center">
+      <span class="font-label-sm text-label-sm uppercase tracking-[0.25em] text-secondary mb-4 block font-bold">Crafting Studio</span>
+      <h2 class="font-display-lg text-headline-lg mb-8 text-primary font-semibold">The Atelier</h2>
+
+      <!-- Template Picker -->
+      <div class="mb-10">
+        <label class="font-label-sm text-label-sm uppercase text-primary font-bold tracking-[0.15em] mb-4 block">Start from a Template</label>
+        <div class="grid grid-cols-2 gap-3" id="template-picker">
+
+          <button onclick="applyTemplate('classic')" data-tpl="classic"
+            class="tpl-btn text-left p-4 border border-outline-variant hover:border-secondary-fixed-dim transition-all duration-300 group relative overflow-hidden bg-[#fdf9f5]">
+            <div class="absolute top-0 left-0 w-1 h-full bg-[#1a1a1a] group-hover:w-2 transition-all duration-300"></div>
+            <div class="pl-3">
+              <p class="font-label-sm text-label-sm uppercase font-bold tracking-widest text-primary">Classic Romance</p>
+              <p class="text-[11px] text-outline mt-1 font-medium">Ivory · Gold · Serif</p>
+              <p class="text-[10px] text-on-surface-body/60 mt-2 italic">Alexandria &amp; Benjamin</p>
+            </div>
+          </button>
+
+          <button onclick="applyTemplate('royal')" data-tpl="royal"
+            class="tpl-btn text-left p-4 border border-outline-variant hover:border-secondary-fixed-dim transition-all duration-300 group relative overflow-hidden bg-[#f0f5f2]">
+            <div class="absolute top-0 left-0 w-1 h-full bg-[#2D4F3C] group-hover:w-2 transition-all duration-300"></div>
+            <div class="pl-3">
+              <p class="font-label-sm text-label-sm uppercase font-bold tracking-widest text-[#2D4F3C]">Royal Heritage</p>
+              <p class="text-[11px] text-outline mt-1 font-medium">Emerald · Gold · Script</p>
+              <p class="text-[10px] text-on-surface-body/60 mt-2 italic">Priya &amp; Arjun</p>
+            </div>
+          </button>
+
+          <button onclick="applyTemplate('minimal')" data-tpl="minimal"
+            class="tpl-btn text-left p-4 border border-outline-variant hover:border-secondary-fixed-dim transition-all duration-300 group relative overflow-hidden bg-[#f8f8f8]">
+            <div class="absolute top-0 left-0 w-1 h-full bg-[#555] group-hover:w-2 transition-all duration-300"></div>
+            <div class="pl-3">
+              <p class="font-label-sm text-label-sm uppercase font-bold tracking-widest text-[#333]">Pure Serenity</p>
+              <p class="text-[11px] text-outline mt-1 font-medium">White · Black · Sans</p>
+              <p class="text-[10px] text-on-surface-body/60 mt-2 italic">Emma &amp; James</p>
+            </div>
+          </button>
+
+          <button onclick="applyTemplate('floral')" data-tpl="floral"
+            class="tpl-btn text-left p-4 border border-outline-variant hover:border-secondary-fixed-dim transition-all duration-300 group relative overflow-hidden bg-[#fdf0f0]">
+            <div class="absolute top-0 left-0 w-1 h-full bg-[#C5A059] group-hover:w-2 transition-all duration-300"></div>
+            <div class="pl-3">
+              <p class="font-label-sm text-label-sm uppercase font-bold tracking-widest text-[#8B5E3C]">Wildwood Muse</p>
+              <p class="text-[11px] text-outline mt-1 font-medium">Blush · Copper · Script</p>
+              <p class="text-[10px] text-on-surface-body/60 mt-2 italic">Sophie &amp; Oliver</p>
+            </div>
+          </button>
+
+        </div>
+      </div>
+
+      <div class="space-y-10">
+        <div class="space-y-4">
+          <label class="font-label-sm text-label-sm uppercase text-primary font-bold tracking-[0.15em]">Couple Names</label>
+          <input id="input-names" class="w-full bg-transparent border-b border-outline-variant py-4 focus:border-secondary-fixed-dim outline-none font-headline-md text-primary transition-colors font-medium" type="text" value="Alexandria &amp; Benjamin">
+        </div>
+        <div class="grid grid-cols-2 gap-8">
+          <div class="space-y-4">
+            <label class="font-label-sm text-label-sm uppercase text-primary font-bold tracking-[0.15em]">Wedding Date</label>
+            <input id="input-date" class="w-full bg-transparent border-b border-outline-variant py-4 focus:border-secondary-fixed-dim outline-none text-on-surface-body transition-colors font-medium" value="October Twenty-Fourth, 2025" type="text">
+          </div>
+          <div class="space-y-4">
+            <label class="font-label-sm text-label-sm uppercase text-primary font-bold tracking-[0.15em]">Typography</label>
+            <select class="w-full bg-transparent border-b border-outline-variant py-4 focus:border-secondary-fixed-dim outline-none appearance-none transition-all duration-500 text-on-surface-body font-medium" id="typography-select">
+              <option value="Classic Serif">Classic Serif</option>
+              <option value="Modern Minimal">Modern Minimal</option>
+              <option value="Royal Script">Royal Script</option>
+            </select>
+          </div>
+        </div>
+        <div class="space-y-4">
+          <label class="font-label-sm text-label-sm uppercase text-primary font-bold tracking-[0.15em]">Venue</label>
+          <input id="input-venue" class="w-full bg-transparent border-b border-outline-variant py-4 focus:border-secondary-fixed-dim outline-none text-on-surface-body transition-colors font-medium" value="Saint Regis Estate, Florence, Italy" type="text">
+        </div>
+        <div class="space-y-6">
+          <label class="font-label-sm text-label-sm uppercase text-primary font-bold tracking-[0.15em]">Color Palette</label>
+          <div class="flex gap-4">
+            <div class="w-12 h-12 bg-primary rounded-full border-4 border-surface ring-1 ring-primary cursor-pointer color-dot-pulse transition-all"></div>
+            <div class="w-12 h-12 bg-[#2D4F3C] rounded-full border-4 border-surface cursor-pointer color-dot-pulse transition-all"></div>
+            <div class="w-12 h-12 bg-[#C5A059] rounded-full border-4 border-surface cursor-pointer color-dot-pulse transition-all"></div>
+            <div class="w-12 h-12 bg-[#FDF9F5] rounded-full border-4 border-surface border-outline-variant cursor-pointer color-dot-pulse transition-all"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: High-Res Preview -->
+    <div class="relative min-h-[600px] flex items-center justify-center p-12 transition-all duration-700" id="preview-bg" style="background:#1a1a1a">
+      <div class="relative w-full max-w-lg p-12 shadow-2xl paper-texture aspect-[3/4] flex flex-col items-center justify-center text-center border-[12px] transition-all duration-700" id="preview-card" style="background:#fdf9f5; border-color:#ebe7e4;">
+        <div class="mb-10 font-label-sm text-label-sm uppercase tracking-widest font-bold" id="preview-tagline" style="color:#735c00">The Honor of Your Presence</div>
+        <div class="font-display-lg text-headline-lg-mobile md:text-headline-lg mb-8 leading-tight font-medium transition-all duration-500" id="preview-names" style="color:#1a1a1a">Alexandria<br>&amp; Benjamin</div>
+        <div class="font-label-sm text-label-sm uppercase mb-10 border-y py-4 w-full font-bold tracking-[0.15em] transition-all duration-500" id="preview-date" style="color:#1a1a1a; border-color:#c4c7c7">October Twenty-Fourth, Twenty-Twenty-Five</div>
+        <div class="font-body-md max-w-xs font-medium transition-all duration-500" id="preview-venue" style="color:#333333">At the Saint Regis Estate, Florence, Italy. Reception to follow at Sunset.</div>
+        <!-- Music Player UI Overlay -->
+        <div class="absolute bottom-6 right-6 bg-white/10 backdrop-blur-md p-4 flex items-center gap-4 text-white border border-white/20">
+          <span class="material-symbols-outlined text-sm">music_note</span>
+          <div class="flex flex-col">
+            <span class="text-[10px] uppercase font-bold tracking-tighter">Now Playing</span>
+            <span class="text-xs italic" id="preview-music">Cello Suite No. 1</span>
+          </div>
+          <span class="material-symbols-outlined cursor-pointer hover:text-secondary-fixed">pause</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Bento Grid -->
+<section class="py-section-gap px-margin-desktop bg-surface reveal-section visible">
+  <div class="text-center mb-20">
+    <h2 class="font-display-lg text-headline-lg mb-4 text-primary font-semibold">Our Template Collection</h2>
+    <p class="font-body-lg text-on-surface-body max-w-2xl mx-auto font-medium">Elevating the digital experience to match the prestige of your union.</p>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+    <!-- Feature Card 1 -->
+    <div class="p-10 bg-surface-container-low border border-outline-variant/30 hover:border-secondary-fixed transition-all duration-300 hover:shadow-lg group">
+      <span class="material-symbols-outlined text-4xl text-secondary mb-6 group-hover:scale-110 transition-transform" data-weight="fill">visibility</span>
+      <h3 class="font-headline-md text-headline-md mb-4 text-primary font-semibold">Real-time Preview</h3>
+      <p class="font-body-md text-on-surface-body leading-relaxed">Witness your creation come to life instantly with our cinematic live rendering engine.</p>
+      <div class="mt-8 pt-8 border-t border-outline-variant/20">
+        <span class="text-[10px] uppercase font-bold tracking-[0.2em] text-outline">Precision Visuals</span>
+      </div>
+    </div>
+    <!-- Feature Card 2 -->
+    <div class="p-10 bg-surface-container-low border border-outline-variant/30 hover:border-secondary-fixed transition-all duration-300 hover:shadow-lg group">
+      <span class="material-symbols-outlined text-4xl text-secondary mb-6 group-hover:scale-110 transition-transform" data-weight="fill">mail</span>
+      <h3 class="font-headline-md text-headline-md mb-4 text-primary font-semibold">RSVP Management</h3>
+      <p class="font-body-md text-on-surface-body leading-relaxed">Sophisticated tracking of your guest list, dietary requirements, and heartfelt messages.</p>
+      <div class="mt-8 pt-8 border-t border-outline-variant/20">
+        <span class="text-[10px] uppercase font-bold tracking-[0.2em] text-outline">Effortless Hosting</span>
+      </div>
+    </div>
+    <!-- Feature Card 3 -->
+    <div class="p-10 bg-surface-container-low border border-outline-variant/30 hover:border-secondary-fixed transition-all duration-300 hover:shadow-lg group">
+      <span class="material-symbols-outlined text-4xl text-secondary mb-6 group-hover:scale-110 transition-transform" data-weight="fill">photo_camera</span>
+      <h3 class="font-headline-md text-headline-md mb-4 text-primary font-semibold">Photo Upload</h3>
+      <p class="font-body-md text-on-surface-body leading-relaxed">Incorporate your engagement portraits in stunning high-resolution gallery formats.</p>
+      <div class="mt-8 pt-8 border-t border-outline-variant/20">
+        <span class="text-[10px] uppercase font-bold tracking-[0.2em] text-outline">Visual Storytelling</span>
+      </div>
+    </div>
+    <!-- Feature Card 4 -->
+    <div class="p-10 bg-surface-container-low border border-outline-variant/30 hover:border-secondary-fixed transition-all duration-300 hover:shadow-lg group">
+      <span class="material-symbols-outlined text-4xl text-secondary mb-6 group-hover:scale-110 transition-transform" data-weight="fill">qr_code</span>
+      <h3 class="font-headline-md text-headline-md mb-4 text-primary font-semibold">QR Integration</h3>
+      <p class="font-body-md text-on-surface-body leading-relaxed">Seamless transition from physical paper to digital experience with custom branded QR codes.</p>
+      <div class="mt-8 pt-8 border-t border-outline-variant/20">
+        <span class="text-[10px] uppercase font-bold tracking-[0.2em] text-outline">Hybrid Elegance</span>
+      </div>
+    </div>
+    <!-- Feature Card 5 -->
+    <div class="p-10 bg-surface-container-low border border-outline-variant/30 hover:border-secondary-fixed transition-all duration-300 hover:shadow-lg group">
+      <span class="material-symbols-outlined text-4xl text-secondary mb-6 group-hover:scale-110 transition-transform" data-weight="fill">public</span>
+      <h3 class="font-headline-md text-headline-md mb-4 text-primary font-semibold">Global Reach</h3>
+      <p class="font-body-md text-on-surface-body leading-relaxed">Send your invitation across borders instantly with multi-language support and global hosting.</p>
+      <div class="mt-8 pt-8 border-t border-outline-variant/20">
+        <span class="text-[10px] uppercase font-bold tracking-[0.2em] text-outline">Universal Connection</span>
+      </div>
+    </div>
+    <!-- Feature Card 6 -->
+    <div class="p-10 bg-surface-container-low border border-outline-variant/30 hover:border-secondary-fixed transition-all duration-300 hover:shadow-lg group">
+      <span class="material-symbols-outlined text-4xl text-secondary mb-6 group-hover:scale-110 transition-transform" data-weight="fill">volume_up</span>
+      <h3 class="font-headline-md text-headline-md mb-4 text-primary font-semibold">Ambient Sound</h3>
+      <p class="font-body-md text-on-surface-body leading-relaxed">Curate the auditory atmosphere of your invitation with licensed high-fidelity orchestral scores.</p>
+      <div class="mt-8 pt-8 border-t border-outline-variant/20">
+        <span class="text-[10px] uppercase font-bold tracking-[0.2em] text-outline">Sensory Immersion</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="py-section-gap bg-surface-container-highest px-margin-desktop reveal-section visible">
+  <div class="max-w-4xl mx-auto text-center">
+    <h2 class="font-label-sm text-label-sm uppercase tracking-[0.25em] text-outline mb-12 font-bold">Voices of Love</h2>
+    <div class="relative">
+      <span class="font-display-lg text-[120px] text-secondary/10 absolute -top-12 -left-20 pointer-events-none">"</span>
+      <p class="font-headline-lg text-headline-lg italic mb-12 relative z-10 text-primary font-medium leading-snug">
+        "Forever Story didn't just provide an invitation; they provided a digital keepsake that our guests still talk about months later. The attention to typography and paper texture in a digital space is unmatched."
+      </p>
+      <div class="flex flex-col items-center gap-4">
+        <div class="w-20 h-20 rounded-full overflow-hidden border-2 border-secondary-fixed p-1">
+          <img class="w-full h-full object-cover rounded-full" alt="Portrait of a bride" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwEtfbZc2AZ0_ozkXYHW0t8YSABAVrvYZuqn_hjIfY-BU8hrzPHkmXfNfToFFkk85yL5eFaJag61W38vWlavwzhldiivaazs2Nos26g23wZKLdftdtqbtzkmQtshzWD81JyydbPte5n5UL6mVYDpDVsdCAQcUwXGTeBaA27jsIeoOZOG1YKkBH8mZwqu6ZmXfEb9Zry4r9MUf9Y9g0b9Hq3C8oR_cL-xZBjFVeGDKz7Y5m_qmObDe5AaGJqvKcQovZkvUhGp4BDT0">
+        </div>
+        <div>
+          <h4 class="font-headline-md text-headline-md text-primary font-semibold">Eleanor Rigby</h4>
+          <p class="font-label-sm text-label-sm uppercase text-outline font-bold tracking-widest">Bride, June 2024</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Template Showcase / Pricing Section -->
+<section class="py-section-gap px-margin-desktop reveal-section visible bg-surface-container">
+  <div class="text-center mb-20">
+    <h2 class="font-display-lg text-headline-lg mb-4 text-primary font-semibold">Our Template Collection</h2>
+    <p class="font-body-lg text-on-surface-body max-w-2xl mx-auto font-medium">Tailored templates to suit the magnitude of your celebration.</p>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter max-w-6xl mx-auto">
+    <!-- Template 1: The Royal Heritage -->
+    <div class="group relative transform -rotate-2 hover:rotate-0 hover:-translate-y-4 transition-all duration-700 ease-out cursor-pointer">
+      <div class="paper-texture bg-surface-bright p-3 shadow-[10px_20px_40px_-15px_rgba(0,0,0,0.3),_0_0_1px_1px_rgba(0,0,0,0.05)] border-[0.5px] border-outline-variant/30">
+        <div class="aspect-[3/4] overflow-hidden">
+          <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSJN_Ej4Nz-Kgrf6uEqXjdF-5gH8XseNm4HHEsreJJOy9QLnPnvMIfmt4uL5ufaMxk5psjxF-t764rAtGwUPeDjbB66Raqej0vTaiHV6Hxgtxpbc3Qr6mFVjd2dSv4avnJ-bNaiShEgj12r9HxhBjbJrHTA-FKJTtSlw76_a4ckHigPSYhb1MkB0dlbJX4-p8tYqIwxTCizpq7eQXAiymQy-UZyJ0Q8qagnTRKkrQMaAV9yzsrZU4nhpJmkIkaz4fpxGmMZs5XW2o" alt="The Royal Heritage">
+        </div>
+      </div>
+      <div class="mt-8 text-center">
+        <h3 class="font-display-lg text-headline-md mb-2 text-primary tracking-wide">The Royal Heritage</h3>
+        <p class="font-body-md text-on-surface-body mb-6 italic opacity-80 text-sm">Deep red velvet with gold foil mandalas.</p>
+        <button class="inline-block px-6 py-2 border-b border-primary/20 text-primary font-label-sm uppercase tracking-[0.3em] text-[10px] hover:border-primary transition-colors">View Details</button>
+      </div>
+    </div>
+    <!-- Template 2: Modern Marigold -->
+    <div class="group relative transform translate-y-4 rotate-1 hover:rotate-0 hover:translate-y-0 transition-all duration-700 ease-out cursor-pointer">
+      <div class="paper-texture bg-surface-bright p-3 shadow-[20px_30px_50px_-20px_rgba(0,0,0,0.3),_0_0_1px_1px_rgba(0,0,0,0.05)] border-[0.5px] border-outline-variant/30">
+        <div class="aspect-[3/4] overflow-hidden">
+          <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAq6f6z40DPEYPBVjwHcQdsYYLHZklnbOOJPXZFU1ZFcaBmeI8QXTfeg4kV86bAjiSDInc8WRIFMCqRzxp5FmIYfS9CB4kqPNRnGLkNQPvtcprL9D7twzCzHm9Pab6eGNVX13nNEv6pjog3t2Q5-xhVufzOBNwnJDTyXC18GKt9RaWWOTeyONZjeBRNIP278nhQ2sd-Mh7VIj-vaodmyb3HM-h62qAZwlNT7QiHW1oOBxceoYOI-_FKU-ZsYuJsfW7rc95QNyH-iRY" alt="Modern Marigold">
+        </div>
+      </div>
+      <div class="mt-8 text-center">
+        <h3 class="font-display-lg text-headline-md mb-2 text-primary tracking-wide">Modern Marigold</h3>
+        <p class="font-body-md text-on-surface-body mb-6 italic opacity-80 text-sm">Emerald green with hand-painted botanical motifs.</p>
+        <button class="inline-block px-6 py-2 border-b border-primary/20 text-primary font-label-sm uppercase tracking-[0.3em] text-[10px] hover:border-primary transition-colors">View Details</button>
+      </div>
+    </div>
+    <!-- Template 3: Pastel Poetry -->
+    <div class="group relative transform rotate-3 hover:rotate-0 hover:-translate-y-4 transition-all duration-700 ease-out cursor-pointer">
+      <div class="paper-texture bg-surface-bright p-3 shadow-[15px_25px_45px_-18px_rgba(0,0,0,0.25),_0_0_1px_1px_rgba(0,0,0,0.05)] border-[0.5px] border-outline-variant/30">
+        <div class="aspect-[3/4] overflow-hidden">
+          <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDe8ytx4hkBO6aswHVxBcagxOynoB1wNNnR-XwGDSwvTqnzD_2xAKCZIJyuCtkNCd2O1Rx7dXOlFkJ_DEb1f6v7C-1cn_-oFpT9nHR3hZo3EDnxu0UxBqBgGY9krCWptth0ndynO4X5dy0ci_C_I8zt-eu_6f-pUfIK-Ruz21mpwV6OUSpmE3HDJ223tt5-j8DtVMsDKG0UP1Kh-49lm6YSS7THQt-Yfv28mW-WC6DAmBFxmzAZUJ44B0e7IRuwRtfP1lqeoAIqBGU" alt="Pastel Poetry">
+        </div>
+      </div>
+      <div class="mt-8 text-center">
+        <h3 class="font-display-lg text-headline-md mb-2 text-primary tracking-wide">Pastel Poetry</h3>
+        <p class="font-body-md text-on-surface-body mb-6 italic opacity-80 text-sm">Soft peach watercolor with elegant serif typography.</p>
+        <button class="inline-block px-6 py-2 border-b border-primary/20 text-primary font-label-sm uppercase tracking-[0.3em] text-[10px] hover:border-primary transition-colors">View Details</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="relative h-[600px] flex items-center justify-center overflow-hidden reveal-section visible">
+  <img class="absolute inset-0 w-full h-full object-cover" alt="Newlywed couple in Italy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDE7E4ZyyVLZm5cvy-IjCjDT8c8WB72o1-c0acapR3BHRR7xlE5fyVY3KhS0hqM5QT7zAW3tjeOMlsWHBf0eNjyAhRlpNfs9JST6OjGohG00rJK9cKhGi-1B6tlqXCuvJY8jmt7ggof_WQLuG_pgikz10aiDB0ws_b08G54OFm7UBFKmmzKB0HsYaQ2nKLiAmxlrXbHjzeUg7RFB9_BNoa2_fNpH5RJZU4XI0J9mUvUETRekSCONNettNFdq9wOiwkfoAa5jv9r-IY">
+  <div class="absolute inset-0 bg-primary/40 backdrop-grayscale-[0.2]"></div>
+  <div class="relative z-10 text-center text-on-primary px-margin-mobile">
+    <h2 class="font-display-lg text-display-lg-mobile md:text-display-lg mb-12 font-medium hero-text-shadow leading-tight">Design the invitation your story deserves.</h2>
+    <button class="bg-surface-bright text-primary px-16 py-6 font-label-sm text-label-sm uppercase tracking-[0.4em] font-black hover:scale-105 transition-transform duration-500 shadow-2xl shimmer-btn">
+      Begin Your Journey
+    </button>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="w-full py-section-gap px-margin-desktop flex flex-col items-center gap-12 bg-surface-container-highest dark:bg-primary-container text-on-surface dark:text-surface-variant">
+  <div class="font-headline-lg text-headline-lg text-primary dark:text-surface-bright font-semibold">Forever Story</div>
+  <div class="flex flex-wrap justify-center gap-12 font-label-sm text-label-sm uppercase tracking-[0.15em] font-bold">
+    <a class="text-on-surface-body dark:text-outline-variant hover:text-secondary transition-colors duration-300" href="#">Terms of Service</a>
+    <a class="text-on-surface-body dark:text-outline-variant hover:text-secondary transition-colors duration-300" href="#">Privacy Policy</a>
+    <a class="text-on-surface-body dark:text-outline-variant hover:text-secondary transition-colors duration-300" href="contact.html">Contact Concierge</a>
+    <a class="text-on-surface-body dark:text-outline-variant hover:text-secondary transition-colors duration-300" href="#">Shipping</a>
+    <a class="text-on-surface-body dark:text-outline-variant hover:text-secondary transition-colors duration-300" href="#">FAQ</a>
+  </div>
+  <div class="w-full max-w-4xl h-px bg-outline-variant/30"></div>
+  <div class="font-body-md text-body-md opacity-80 hover:opacity-100 transition-opacity font-medium">
+    &copy; 2024 Forever Story. A Legacy of Love.
+  </div>
+  <div class="flex gap-8">
+    <span class="material-symbols-outlined cursor-pointer hover:text-secondary-fixed transition-colors">share</span>
+    <span class="material-symbols-outlined cursor-pointer hover:text-secondary-fixed transition-colors">favorite</span>
+    <span class="material-symbols-outlined cursor-pointer hover:text-secondary-fixed transition-colors">camera_alt</span>
+  </div>
+</footer>
+
+<script>
+    // Section Reveal Observer
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                revealObserver.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal-section').forEach(section => {
+        revealObserver.observe(section);
+    });
+
+    // ── Template data ──────────────────────────────────────────────
+    const templates = {
+        classic: {
+            names:    'Alexandria & Benjamin',
+            date:     'October Twenty-Fourth, 2025',
+            dateDisplay: 'October Twenty-Fourth, Twenty-Twenty-Five',
+            venue:    'Saint Regis Estate, Florence, Italy',
+            typography: 'Classic Serif',
+            music:    'Cello Suite No. 1',
+            tagline:  'The Honor of Your Presence',
+            cardBg:   '#fdf9f5',
+            cardBorder:'#ebe7e4',
+            textColor: '#1a1a1a',
+            subColor:  '#735c00',
+            bgColor:   '#1a1a1a',
+        },
+        royal: {
+            names:    'Priya & Arjun',
+            date:     'November Eighteenth, 2025',
+            dateDisplay: 'November Eighteenth, Twenty-Twenty-Five',
+            venue:    'The Oberoi Udaivilas, Udaipur, India',
+            typography: 'Royal Script',
+            music:    'Raag Yaman · Sitar',
+            tagline:  'Together With Their Families',
+            cardBg:   '#f0f5f2',
+            cardBorder:'#2D4F3C',
+            textColor: '#1a2e20',
+            subColor:  '#C5A059',
+            bgColor:   '#2D4F3C',
+        },
+        minimal: {
+            names:    'Emma & James',
+            date:     'March Fifteenth, 2026',
+            dateDisplay: 'March Fifteenth, Twenty-Twenty-Six',
+            venue:    'The Whitechapel Gallery, London',
+            typography: 'Modern Minimal',
+            music:    'Gymnopédie No. 1 · Satie',
+            tagline:  'We\'re Getting Married',
+            cardBg:   '#ffffff',
+            cardBorder:'#e0e0e0',
+            textColor: '#111111',
+            subColor:  '#555555',
+            bgColor:   '#f0f0f0',
+        },
+        floral: {
+            names:    'Sophie & Oliver',
+            date:     'June Twenty-First, 2025',
+            dateDisplay: 'June Twenty-First, Twenty-Twenty-Five',
+            venue:    'Château de Vilette, Normandy, France',
+            typography: 'Royal Script',
+            music:    'Canon in D · Pachelbel',
+            tagline:  'With Joy in Our Hearts',
+            cardBg:   '#fff8f5',
+            cardBorder:'#C5A059',
+            textColor: '#5c2e00',
+            subColor:  '#C5A059',
+            bgColor:   '#8B5E3C',
+        },
+    };
+
+    // ── Apply typography to preview names ──────────────────────────
+    function applyTypographyStyle(choice) {
+        const el = document.getElementById('preview-names');
+        if (choice === 'Classic Serif') {
+            el.style.fontFamily = "'Playfair Display', serif";
+            el.style.fontStyle  = "normal";
+            el.style.fontWeight = "500";
+            el.style.letterSpacing = "normal";
+        } else if (choice === 'Modern Minimal') {
+            el.style.fontFamily = "'Montserrat', sans-serif";
+            el.style.fontStyle  = "normal";
+            el.style.fontWeight = "300";
+            el.style.letterSpacing = "0.12em";
+        } else if (choice === 'Royal Script') {
+            el.style.fontFamily = "'Playfair Display', serif";
+            el.style.fontStyle  = "italic";
+            el.style.fontWeight = "500";
+            el.style.letterSpacing = "0.02em";
+        }
+    }
+
+    // ── Apply a full template ───────────────────────────────────────
+    function applyTemplate(key) {
+        const t = templates[key];
+        const card    = document.getElementById('preview-card');
+        const bg      = document.getElementById('preview-bg');
+
+        // Fade out
+        card.style.opacity   = '0';
+        card.style.transform = 'scale(0.97)';
+
+        setTimeout(() => {
+            // Populate inputs
+            document.getElementById('input-names').value = t.names;
+            document.getElementById('input-date').value  = t.date;
+            document.getElementById('input-venue').value = t.venue;
+            document.getElementById('typography-select').value = t.typography;
+
+            // Update preview text
+            const nameParts = t.names.split('&');
+            document.getElementById('preview-names').innerHTML =
+                nameParts[0].trim() + '<br>&amp; ' + (nameParts[1] || '').trim();
+            document.getElementById('preview-date').textContent    = t.dateDisplay;
+            document.getElementById('preview-venue').textContent   = 'At the ' + t.venue + '. Reception to follow at Sunset.';
+            document.getElementById('preview-tagline').textContent = t.tagline;
+            document.getElementById('preview-music').textContent   = t.music;
+
+            // Update preview colours
+            card.style.background   = t.cardBg;
+            card.style.borderColor  = t.cardBorder;
+            bg.style.background     = t.bgColor;
+            document.getElementById('preview-names').style.color   = t.textColor;
+            document.getElementById('preview-date').style.color    = t.textColor;
+            document.getElementById('preview-date').style.borderColor = t.cardBorder;
+            document.getElementById('preview-tagline').style.color = t.subColor;
+            document.getElementById('preview-venue').style.color   = t.textColor;
+
+            // Typography
+            applyTypographyStyle(t.typography);
+
+            // Highlight active template button
+            document.querySelectorAll('.tpl-btn').forEach(b => {
+                b.classList.remove('ring-2', 'ring-secondary-fixed-dim');
+            });
+            document.querySelector(`[data-tpl="${key}"]`).classList.add('ring-2', 'ring-secondary-fixed-dim');
+
+            // Fade back in
+            card.style.opacity   = '1';
+            card.style.transform = 'scale(1)';
+        }, 280);
+    }
+
+    // ── Live field updates ──────────────────────────────────────────
+    document.getElementById('input-names').addEventListener('input', (e) => {
+        const parts = e.target.value.split('&');
+        document.getElementById('preview-names').innerHTML =
+            (parts[0] || '').trim() + (parts[1] ? '<br>&amp; ' + parts[1].trim() : '');
+    });
+
+    document.getElementById('input-date').addEventListener('input', (e) => {
+        document.getElementById('preview-date').textContent = e.target.value;
+    });
+
+    document.getElementById('input-venue').addEventListener('input', (e) => {
+        document.getElementById('preview-venue').textContent = 'At the ' + e.target.value + '. Reception to follow at Sunset.';
+    });
+
+    // ── Typography select ───────────────────────────────────────────
+    const typographySelect = document.getElementById('typography-select');
+    const previewCard = document.getElementById('preview-card');
+
+    typographySelect.addEventListener('change', (e) => {
+        previewCard.style.opacity   = '0.5';
+        previewCard.style.transform = 'scale(0.98)';
+        setTimeout(() => {
+            applyTypographyStyle(e.target.value);
+            previewCard.style.opacity   = '1';
+            previewCard.style.transform = 'scale(1)';
+        }, 300);
+    });
+
+    // ── Color dot effects ───────────────────────────────────────────
+    const dots = document.querySelectorAll('.color-dot-pulse');
+    dots.forEach(dot => {
+        dot.addEventListener('click', () => {
+            dots.forEach(d => d.classList.remove('ring-2', 'ring-offset-2'));
+            dot.classList.add('ring-2', 'ring-offset-2');
+        });
+    });
+
+    // ── Sticky navbar ───────────────────────────────────────────────
+    window.addEventListener('scroll', () => {
+        const nav = document.querySelector('nav');
+        nav.classList.toggle('shadow-lg', window.scrollY > 100);
+    });
+
+    // Pre-select first template on load
+    applyTemplate('classic');
+</script>
+
+</body></html>
