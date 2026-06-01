@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+:root {
+  --primary: #1a1a1a;
+  --secondary: #735c00;
+  --accent-gold: #e9c349;
+  --accent-gold-light: #ffe088;
+  --surface: #fdf9f5;
+  --surface-container: #f1ede9;
+  --surface-container-low: #f7f3ef;
+  --surface-container-high: #ebe7e4;
+  --surface-container-highest: #e6e2de;
+  --outline: #747878;
+  --outline-variant: #c4c7c7;
+  --on-surface-body: #333333;
+}
+
+
+.font-playfair   { font-family: var(--font-playfair), serif; }
+.font-montserrat { font-family: var(--font-montserrat), sans-serif; }
+
+body {
+  background: var(--surface);
+  color: var(--on-surface-body);
+  font-family: var(--font-montserrat), sans-serif;
+  overflow-x: hidden;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Paper texture */
+.paper-texture {
+  background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuDQ575u1OiR0I-7oGAUchSeSHoFK1PLNxVdzYroDN9ERr-FICEzGt00guH-P1fuxeYHK50RYh47Wye2vULSyou4CYlugViStOgF2hee9rRjQA2IfAD-yTYdkQp1I_0dqLsVaSI5HpkD6o1GgE8QTHS-AoOLkSLk16c5swjc-g5VT7BTtRL9D13kOQdtvtTSWK8LofCXCrrqd5qlgRqW08ptoPlbwMMkcmSxw6lT8ERb1UJaSv2xO8DOBbJF4M_Lzf9C5fSfb0EsdpA);
+  background-blend-mode: overlay;
+}
+
+/* Animations */
+@keyframes floating {
+  0%   { transform: translateY(0px) rotate(12deg); }
+  50%  { transform: translateY(-15px) rotate(13deg); }
+  100% { transform: translateY(0px) rotate(12deg); }
+}
+.animate-float { animation: floating 6s ease-in-out infinite; }
+
+@keyframes ambient-pulse {
+  0%   { opacity: 0.3; transform: scale(1); }
+  50%  { opacity: 0.5; transform: scale(1.1); }
+  100% { opacity: 0.3; transform: scale(1); }
+}
+.ambient-glow {
+  background: radial-gradient(circle, rgba(233,195,73,0.15) 0%, transparent 70%);
+  animation: ambient-pulse 10s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+.shimmer-btn {
+  position: relative;
+  overflow: hidden;
+}
+.shimmer-btn:hover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(233,195,73,0.2), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes dot-pulse {
+  0%   { box-shadow: 0 0 0 0px rgba(233,195,73,0.4); }
+  70%  { box-shadow: 0 0 0 8px rgba(233,195,73,0); }
+  100% { box-shadow: 0 0 0 0px rgba(233,195,73,0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .ambient-glow,
+  .shimmer-btn:hover::after { animation: none !important; }
+}
+
+/* ── Luxury Editor Additions ───────────────────────────────────── */
+
+@keyframes accordionOpen {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Invitation card hover — subtle 3D tilt + lift */
+.luxury-card-hover {
+  transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1),
+              box-shadow 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.luxury-card-hover:hover {
+  transform: perspective(1200px) rotateX(1.5deg) rotateY(-1.5deg) translateY(-6px);
+}
+
+/* Gold gradient text utility */
+.gold-text {
+  background: linear-gradient(135deg, #c9a84c 0%, #f0d080 40%, #c9a84c 80%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
